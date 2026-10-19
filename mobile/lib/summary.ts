@@ -1,6 +1,10 @@
 /**
- * T021 — Patient summary text generator (stub; full implementation in Day 5).
+ * T021 — Patient summary text generator (flat vitals/labs/alerts dump).
  * Format: WhatsApp-ready text with bold via *asterisks*.
+ *
+ * @deprecated Superseded by the structured I-PASS handoff in `lib/handoff.ts`
+ * (spec 006-smart-handoff, `generateHandoff`). Kept exported so existing callers
+ * and tests keep working; new callers must use `lib/handoff.ts`.
  */
 
 import { SQLiteDatabase } from 'expo-sqlite';
@@ -15,6 +19,7 @@ interface LatestVitals {
 interface LabRow { test_name: string; value: number; unit: string }
 interface AlertRow { message: string }
 
+/** @deprecated use `generateHandoff` from `lib/handoff.ts` (spec 006-smart-handoff). */
 export async function generateSummary(patientId: string, db: SQLiteDatabase): Promise<string> {
   const patient = await db.getFirstAsync<PatientRow>('SELECT * FROM patients WHERE id = ?', [patientId]);
   if (!patient) return 'Patient not found.';

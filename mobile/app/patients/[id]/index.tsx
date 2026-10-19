@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  Linking,
   Pressable,
   RefreshControl,
   ScrollView,
@@ -12,7 +11,6 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { SQLiteDatabase } from 'expo-sqlite';
 import { getDb } from '../../../lib/db';
 import AlertBanner from '../../../components/AlertBanner';
-import { generateSummary } from '../../../lib/summary';
 import type { Medication } from './medications';
 import { evaluate as evaluateHyperkalemia } from '../../../lib/protocols/hyperkalemia';
 import { evaluate as evaluateDka } from '../../../lib/protocols/dka';
@@ -203,19 +201,6 @@ export default function PatientDetailScreen() {
       .filter((r): r is { alert: AlertRow; result: ProtocolResult } => r !== null);
   }, [detail, db]);
 
-  async function handleShare() {
-    if (!db || !id) return;
-    const text = await generateSummary(id, db);
-    const encoded = encodeURIComponent(text);
-    const wa = `whatsapp://send?text=${encoded}`;
-    const canOpen = await Linking.canOpenURL(wa);
-    if (canOpen) {
-      await Linking.openURL(wa);
-    } else {
-      await Linking.openURL(`https://wa.me/?text=${encoded}`);
-    }
-  }
-
   const styles = useMemo(() => createStyles(colors), [colors]);
 
   if (!detail || !detail.patient) {
@@ -245,7 +230,7 @@ export default function PatientDetailScreen() {
         <ActionBtn label="+ Labs" color={colors.info} onPress={() => router.push({ pathname: '/patients/[id]/labs', params: { id } })} />
         <ActionBtn label="Meds" color={colors.tint} onPress={() => router.push({ pathname: '/patients/[id]/medications' as any, params: { id } })} />
         <ActionBtn label="Camera" color={colors.success} onPress={() => router.push({ pathname: '/patients/[id]/camera', params: { id } })} />
-        <ActionBtn label="Share" color={colors.warning} onPress={handleShare} />
+        <ActionBtn label="Handoff" color={colors.warning} onPress={() => router.push({ pathname: '/patients/[id]/handoff', params: { id } })} />
       </View>
 
       <Pressable
