@@ -15,6 +15,16 @@ export async function runMigrations(db: SQLiteDatabase): Promise<void> {
     }
   }
 
+  // v0.6 — smart handoff (spec 006): illness severity tagging. Additive only:
+  // SQLite backfills existing rows to 'stable' via the NOT NULL DEFAULT.
+  try {
+    await db.execAsync(
+      "ALTER TABLE patients ADD COLUMN illness_severity TEXT NOT NULL DEFAULT 'stable'",
+    );
+  } catch {
+    // column already exists — ignore
+  }
+
   // v0.5.2 — settings table for user preferences
   try {
     await db.execAsync(

@@ -1,6 +1,7 @@
 /**
- * SQLite schema — 9 tables per SPEC §3 + book_sections table + drug table + FTS5.
- * Tables: patients, vitals, lab_results, alerts, shadow_events, settings,
+ * SQLite schema — SPEC §3 tables + book_sections + drugs + FTS5.
+ * Tables: patients, vitals, lab_results, alerts, shadow_events,
+ *          action_items, contingency_plans, settings,
  *          book_sections, book_fts, drugs, drugs_fts
  */
 
@@ -68,6 +69,26 @@ CREATE TABLE IF NOT EXISTS shadow_events (
   agent_recommendation TEXT,
   ho_decision TEXT,
   recorded_at TEXT NOT NULL
+);
+
+-- v0.6 — smart handoff (spec 006): I-PASS action list + contingency planning
+CREATE TABLE IF NOT EXISTS action_items (
+  id TEXT PRIMARY KEY,
+  patient_id TEXT NOT NULL REFERENCES patients(id),
+  task TEXT NOT NULL,
+  owner TEXT,
+  due_at TEXT,
+  done INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS contingency_plans (
+  id TEXT PRIMARY KEY,
+  patient_id TEXT NOT NULL REFERENCES patients(id),
+  if_condition TEXT NOT NULL,
+  then_action TEXT NOT NULL,
+  source TEXT NOT NULL DEFAULT 'manual',
+  created_at TEXT NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS settings (
