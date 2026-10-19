@@ -167,7 +167,7 @@ describe('FR-1.1 generateHandoff output shape', () => {
     const { db } = seededDb();
     const h = await generateHandoff('p1', db as never);
     const lines = h!.whatsappText.split('\n');
-    expect(lines[0]).toBe('*Patient* — Bed 5A  |  *Severity: WATCHER*');
+    expect(lines[0]).toBe('*Patient* — Bed 5A  | *Severity: WATCHER*');
     expect(lines[1].startsWith('*P — Summary:*')).toBe(true);
     expect(lines[2].startsWith('*A — Action list:*')).toBe(true);
     for (const line of lines.slice(0, 3)) {
