@@ -77,8 +77,10 @@ no notion of "complete" — the exact reason key treatment points were being mis
   lines, FR-1.3 config-sourced thresholds, FR-2.1 all four incompleteness cases, FR-2.2 override,
   FR-2.3 severity sorting/exclusion, FR-3 idempotent migration.
 - Full mobile suite **121/121 pass** · `tsc --noEmit` **exit 0** · `expo lint` **exit 0**.
+- App bundles offline: `npx expo export --platform android` **exit 0** (1039 modules → 3.35 MB
+  Hermes bundle, 24 assets) — proves the new screens resolve and the JS path needs no network.
 - Commits on `006-smart-handoff` (never pushed): T001 red tests → T002 migration → T003 generator
-  → T004 screens → T005 deprecation → style tweak.
+  → T004 screens → T005 deprecation → style tweak → FR-4.1 spinner fix → docs/SPINE/PHR.
 
 ### Deviation (documented + reasoned)
 - FR-1.2 says `illness_severity ∈ {stable,watcher,unstable}`; the implementation additionally
