@@ -154,10 +154,18 @@ export default function HandoffScreen() {
     );
   }
 
-  if (loading || !handoff) {
+  if (loading) {
     return (
       <View style={[styles.container, styles.center]}>
         <ActivityIndicator size="large" color={colors.primary} />
+      </View>
+    );
+  }
+
+  if (!handoff) {
+    return (
+      <View style={[styles.container, styles.center]}>
+        <Text style={{ color: colors.textSecondary }}>Patient not found.</Text>
       </View>
     );
   }
