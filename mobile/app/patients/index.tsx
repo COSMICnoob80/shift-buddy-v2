@@ -91,12 +91,20 @@ export default function PatientListScreen() {
   const headerComponent = () => (
     <View style={styles.headerBar}>
       <Text style={styles.headerTitle}>My Patients</Text>
-      <Pressable
-        style={styles.drugBtn}
-        onPress={() => router.push('/drugs')}
-      >
-        <Text style={styles.drugBtnText}>Drugs</Text>
-      </Pressable>
+      <View style={styles.headerActions}>
+        <Pressable
+          style={styles.handoffBtn}
+          onPress={() => router.push('/handoff')}
+        >
+          <Text style={styles.handoffBtnText}>Handoff</Text>
+        </Pressable>
+        <Pressable
+          style={styles.drugBtn}
+          onPress={() => router.push('/drugs')}
+        >
+          <Text style={styles.drugBtnText}>Drugs</Text>
+        </Pressable>
+      </View>
     </View>
   );
 
@@ -156,6 +164,15 @@ function createStyles(colors: ReturnType<typeof useTheme>['colors']) {
       paddingVertical: 8,
     },
     drugBtnText: { color: colors.background, fontWeight: '700', fontSize: 13 },
+    headerActions: { flexDirection: 'row', gap: 8 },
+    handoffBtn: {
+      borderWidth: 1,
+      borderColor: colors.primary,
+      borderRadius: 8,
+      paddingHorizontal: 14,
+      paddingVertical: 8,
+    },
+    handoffBtnText: { color: colors.primary, fontWeight: '700', fontSize: 13 },
     headerBar: {
       flexDirection: 'row',
       justifyContent: 'space-between',

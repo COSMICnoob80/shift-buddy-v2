@@ -48,6 +48,8 @@ function RootLayoutNav() {
         <Stack.Screen name="patients/[id]/camera" options={{ title: 'Camera', presentation: 'modal' }} />
         <Stack.Screen name="patients/[id]/review" options={{ title: 'Review Data', presentation: 'modal' }} />
         <Stack.Screen name="patients/[id]/medications" options={{ title: 'Medications', presentation: 'modal' }} />
+        <Stack.Screen name="patients/[id]/handoff" options={{ title: 'I-PASS Handoff', presentation: 'modal' }} />
+        <Stack.Screen name="handoff/index" options={{ title: 'Ward Handoff', headerLargeTitle: true }} />
         <Stack.Screen name="protocols/[id]" options={{ title: 'Doctor On Duty 2021' }} />
         <Stack.Screen name="protocols/chapter/[chapterId]" options={{ title: 'Doctor On Duty' }} />
         <Stack.Screen name="protocols/calc/[type]" options={{ title: 'Calculator' }} />
