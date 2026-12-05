@@ -23,3 +23,7 @@ __pycache__/
 Welcome.md
 api/.venv/
 *.tsbuildinfo
+.beat/
+.handoff/
+.commandcode/
+dist-web/
